@@ -134,3 +134,11 @@ h3 { font-size: 19px; font-weight: 650; }
   .term pre { min-height: 250px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Product previews: a browser window on top of each product card */
+.product .preview { margin: -30px -30px 26px; border-bottom: 1px solid var(--line); border-radius: 14px 14px 0 0; overflow: hidden; background: #0a0d14; }
+.pv-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.pv-bar i { width: 9px; height: 9px; border-radius: 50%; background: #2a3242; }
+.pv-url { margin: 0 auto; font-size: 11px; color: var(--muted); background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 6px; padding: 3px 14px; transform: translateX(-16px); }
+.preview iframe { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; pointer-events: none; background: #0a0d14; }
+@media (max-width: 720px) { .product .preview { margin: -30px -30px 22px; } }

@@ -79,6 +79,7 @@ ${body}
 const productCards = c.products
   .map(
     (p, i) => `<a class="card product" href="${p.url}" rel="noopener">
+  ${p.preview ? `<div class="preview" aria-hidden="true"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url mono">🔒 ${esc(p.previewHost || p.host)}</span></div><iframe src="${p.preview}" title="${esc(p.name)} preview" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>` : ''}
   <div class="product-top"><span class="chip">0${i + 1}</span><span class="mono small muted">${esc(p.host)} ↗</span></div>
   <h3>${esc(p.name)}</h3>
   <p class="muted">${esc(p.blurb)}</p>
