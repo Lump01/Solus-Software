@@ -109,7 +109,7 @@ pages['/'] = page({
   body: `
 <section class="hero wrap">
   <div class="hero-copy">
-    <p class="eyebrow mono"><span class="dot"></span> Austin, Texas · Software studio</p>
+    <p class="eyebrow mono"><span class="dot"></span> Abilene, Texas · Software studio</p>
     <h1>Software,<br><span class="grad">shipped.</span></h1>
     <p class="lead">We design, build and run web, mobile and AI products.</p>
     <div class="cta"><a class="btn" href="/contact/">Start a project</a><a class="btn btn-ghost" href="/products/">See our products</a></div>
