@@ -2,8 +2,8 @@
   "legalName": "Solus Software Solutions LLC",
   "shortName": "Solus Software",
   "tagline": "We build software that ships.",
-  "domain": "",
-  "email": "blabber.rat@gmail.com",
+  "domain": "solussoftware.com",
+  "email": "support@solussoftware.com",
   "phone": "(325) 268-1690",
   "address": "5900 Balcones Drive, Ste 100, Austin, TX 78731, USA",
   "state": "Texas",
@@ -14,7 +14,7 @@
       "name": "Bardsworn",
       "url": "https://bardsworn.com",
       "host": "bardsworn.com",
-      "blurb": "Live AI illustration, transcripts and journals for tabletop RPG sessions.",
+      "blurb": "Illustrates your tabletop campaign while you're still playing it.",
       "terms": "https://bardsworn.com/terms",
       "privacy": "https://bardsworn.com/privacy"
     },
@@ -22,7 +22,7 @@
       "name": "JukeboxHero",
       "url": "https://jukeboxhero.live",
       "host": "jukeboxhero.live",
-      "blurb": "Music software for live venues and events.",
+      "blurb": "Turns every live show into a two-way experience: audiences request songs and tip musicians in real time.",
       "terms": "",
       "privacy": ""
     }

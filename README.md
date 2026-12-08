@@ -23,3 +23,15 @@ Commit `public/`. Setting `domain` also writes `public/CNAME` for GitHub Pages.
 ## Contact form
 
 The form opens the visitor's email app with the message filled in, so no backend is needed. To receive messages without email apps, point the form at a static form service such as Formspree or Web3Forms.
+
+## Hosting (GitHub Pages)
+
+`.github/workflows/pages.yml` builds and deploys `public/` on every push to `main`.
+
+One-time setup:
+1. Settings → Pages → Source: **GitHub Actions**. (Pages on a private repo needs GitHub Pro; otherwise make the repo public. Nothing in it is secret.)
+2. Settings → Pages → Custom domain: `solussoftware.com`, then tick **Enforce HTTPS** once the certificate is issued.
+3. DNS for solussoftware.com:
+   - `A` records on `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` on `www`: `lump01.github.io`
+   - Keep the existing MX/TXT records for email.
