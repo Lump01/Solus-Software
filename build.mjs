@@ -45,7 +45,7 @@ function page({ path, title, description, body }) {
   })}</script>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div></div>
+<div class="bg" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div></div>
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="/">${logo}<span>Solus<b>Software</b></span></a>
@@ -70,6 +70,7 @@ ${body}
   </div>
   <div class="wrap foot-base small muted">© ${year} ${esc(c.legalName)}. All rights reserved.</div>
 </footer>
+<script src="/motion.js" defer></script>
 <script src="/site.js" defer></script>
 </body>
 </html>
@@ -78,7 +79,7 @@ ${body}
 
 const productCards = c.products
   .map(
-    (p, i) => `<a class="card product" href="${p.url}" rel="noopener">
+    (p, i) => `<a class="card product" href="${p.url}" rel="noopener" data-tilt="4">
   ${p.preview ? `<div class="preview" aria-hidden="true"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url mono">🔒 ${esc(p.previewHost || p.host)}</span></div><iframe src="${p.preview}" title="${esc(p.name)} preview" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>` : ''}
   <div class="product-top"><span class="chip">0${i + 1}</span><span class="mono small muted">${esc(p.host)} ↗</span></div>
   <h3>${esc(p.name)}</h3>
@@ -109,36 +110,36 @@ pages['/'] = page({
   description: `${c.legalName} builds web, mobile and AI software. Makers of ${c.products.map((p) => p.name).join(' and ')}.`,
   body: `
 <section class="hero wrap">
-  <div class="hero-copy">
+  <div class="hero-copy" data-stagger>
     <p class="eyebrow mono"><span class="dot"></span> Abilene, Texas · Software studio</p>
     <h1>Software,<br><span class="grad">shipped.</span></h1>
     <p class="lead">We design, build and run web, mobile and AI products.</p>
     <div class="cta"><a class="btn" href="/contact/">Start a project</a><a class="btn btn-ghost" href="/products/">See our products</a></div>
   </div>
-  <div class="term" aria-hidden="true">
+  <div class="term" aria-hidden="true" data-reveal data-tilt="5">
     <div class="term-bar"><i></i><i></i><i></i><span class="mono">solus ~ deploy</span></div>
     <pre class="mono" id="term"></pre>
   </div>
 </section>
 
 <section class="wrap section">
-  <p class="eyebrow mono">// what we do</p>
-  <h2>Build. Launch. Run.</h2>
-  <div class="cards four">
-    ${services.map(([k, t, d]) => `<div class="card">${icon(k)}<h3>${t}</h3><p class="muted">${d}</p></div>`).join('\n    ')}
+  <p class="eyebrow mono" data-reveal>// what we do</p>
+  <h2 data-reveal>Build. Launch. Run.</h2>
+  <div class="cards four" data-stagger>
+    ${services.map(([k, t, d]) => `<div class="card" data-tilt="8">${icon(k)}<h3>${t}</h3><p class="muted">${d}</p></div>`).join('\n    ')}
   </div>
 </section>
 
 <section class="wrap section">
-  <p class="eyebrow mono">// our products</p>
-  <h2>We ship our own, too.</h2>
-  <div class="cards two">
+  <p class="eyebrow mono" data-reveal>// our products</p>
+  <h2 data-reveal>We ship our own, too.</h2>
+  <div class="cards two" data-stagger>
 ${productCards}
   </div>
 </section>
 
 <section class="wrap section">
-  <div class="band">
+  <div class="band" data-reveal>
     <div><h2>Have a project?</h2><p class="muted">Tell us what you need. We reply within two business days.</p></div>
     <a class="btn" href="/contact/">Contact us</a>
   </div>
@@ -155,7 +156,7 @@ pages['/about/'] = page({
   <h1>Small team. Real products.</h1>
   <p class="lead">${esc(c.legalName)} is an independent software company in ${esc(c.state)}.</p>
   <p>We build and operate our own apps, and take on custom software work for clients.</p>
-  <div class="facts">
+  <div class="facts" data-stagger>
     <div><span class="mono muted small">Legal name</span><b>${esc(c.legalName)}</b></div>
     <div><span class="mono muted small">Entity</span><b>Limited liability company, ${esc(c.state)}</b></div>
     <div><span class="mono muted small">Mailing address</span><b>${esc(c.address)}</b></div>
@@ -171,11 +172,11 @@ pages['/products/'] = page({
   title: 'Products',
   description: `Products built and operated by ${c.legalName}.`,
   body: `
-<section class="wrap section">
+<section class="wrap section" data-stagger>
   <p class="eyebrow mono">// products</p>
   <h1>Our products</h1>
   <p class="lead">Built, owned and operated by ${esc(c.legalName)}.</p>
-  <div class="cards two">
+  <div class="cards two" data-stagger>
 ${productCards}
   </div>
 </section>`,
@@ -191,14 +192,15 @@ pages['/contact/'] = page({
     <p class="eyebrow mono">// contact</p>
     <h1>Let's talk.</h1>
     <p class="lead">Software projects, product support or anything else.</p>
-    <div class="facts one">
+    <div class="facts one" data-stagger>
       <div><span class="mono muted small">Email</span><b><a href="mailto:${c.email}">${esc(c.email)}</a></b></div>
       <div><span class="mono muted small">Phone</span><b><a href="tel:${tel}">${esc(c.phone)}</a></b></div>
       <div><span class="mono muted small">Mail</span><b>${esc(c.address)}</b></div>
       <div><span class="mono muted small">Hours</span><b>Mon–Fri, 9–5 Central</b></div>
     </div>
   </div>
-  <form class="card form" id="contact" data-email="${c.email}">
+  <form class="card form" id="contact" data-reveal data-email="${c.email}" data-endpoint="${c.contactEndpoint || ''}" novalidate>
+    <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
     <label>Name<input name="name" required autocomplete="name"></label>
     <label>Email<input name="email" type="email" required autocomplete="email"></label>
     <label>Topic<select name="topic">
@@ -209,10 +211,11 @@ pages['/contact/'] = page({
       <option>Something else</option>
     </select></label>
     <label>Message<textarea name="message" rows="5" required></textarea></label>
+    ${c.turnstileSiteKey ? `<div class="cf-turnstile" data-sitekey="${c.turnstileSiteKey}" data-theme="dark" data-size="flexible"></div>` : ''}
     <button class="btn" type="submit">Send message</button>
-    <p class="small muted">Opens your email app with the message filled in.</p>
+    <p class="small muted form-status" id="form-status" role="status">${c.contactEndpoint ? 'We reply within two business days.' : 'Opens your email app with the message filled in.'}</p>
   </form>
-</section>`,
+</section>${c.turnstileSiteKey ? '\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>' : ''}`,
 });
 
 const legal = (path, title, description, html) =>
@@ -220,7 +223,7 @@ const legal = (path, title, description, html) =>
     path,
     title,
     description,
-    body: `<section class="wrap section narrow legal"><p class="eyebrow mono">// legal</p><h1>${title}</h1><p class="muted small">Last updated ${esc(c.updated)}</p>${html}</section>`,
+    body: `<section class="wrap section narrow legal" data-reveal><p class="eyebrow mono">// legal</p><h1>${title}</h1><p class="muted small">Last updated ${esc(c.updated)}</p>${html}</section>`,
   }));
 
 const productPolicyList = c.products

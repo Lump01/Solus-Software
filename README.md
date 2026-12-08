@@ -20,9 +20,22 @@ Commit `public/`. Setting `domain` also writes `public/CNAME` for GitHub Pages.
 - `src/` - styles, script and favicon, copied into `public/`
 - `public/` - the site to deploy (publish directory)
 
+## Motion
+
+`src/motion.js` is dependency-free and reusable: a mouse-ripple dot background, `data-reveal` / `data-stagger` scroll reveals, `data-tilt` cards with a pointer glow and `data-count` count-ups. Its CSS is the "Motion" section of `src/styles.css`. Everything turns off under prefers-reduced-motion.
+
 ## Contact form
 
-The form opens the visitor's email app with the message filled in, so no backend is needed. To receive messages without email apps, point the form at a static form service such as Formspree or Web3Forms.
+The form posts to a Cloudflare Worker (`worker/`) at `https://api.solussoftware.com/contact`. The Worker checks a Cloudflare Turnstile token, rate-limits (5 a minute per IP), drops honeypot bots and sends the message through Resend to support@solussoftware.com, with reply-to set to the visitor. If the endpoint can't be reached, the form opens the visitor's email app instead. The same Worker also accepts `site: "portfolio"` from jonathanlumpkin.com.
+
+One-time setup:
+1. **Resend**: add the domain `solussoftware.com` and add the DNS records it shows in Cloudflare (DNS only). Create an API key with "Sending access".
+2. **Turnstile**: in Cloudflare, go to Turnstile → Add widget, add hostnames `solussoftware.com` and `jonathanlumpkin.com`, and pick Managed mode. Put the site key in `site.config.json` as `turnstileSiteKey`.
+3. **Cloudflare API token**: My Profile → API Tokens → "Edit Cloudflare Workers" template. Note your Account ID.
+4. **GitHub secrets** (Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`.
+5. Run the **Deploy contact worker** workflow. It creates `api.solussoftware.com` and stores the two keys as Worker secrets.
+
+Change recipients or allowed sites in `worker/wrangler.toml`.
 
 ## Hosting (GitHub Pages)
 
