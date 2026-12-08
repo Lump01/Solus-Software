@@ -4,6 +4,8 @@
   "tagline": "We build software that ships.",
   "domain": "solussoftware.com",
   "email": "support@solussoftware.com",
+  "contactEndpoint": "https://api.solussoftware.com/contact",
+  "turnstileSiteKey": "",
   "phone": "(325) 268-1690",
   "address": "3601 Hopewell Lane, Abilene, TX 79601, USA",
   "state": "Texas",
@@ -16,7 +18,9 @@
       "host": "bardsworn.com",
       "blurb": "Illustrates your tabletop campaign while you're still playing it.",
       "terms": "https://bardsworn.com/terms",
-      "privacy": "https://bardsworn.com/privacy"
+      "privacy": "https://bardsworn.com/privacy",
+      "preview": "/previews/bardsworn.html",
+      "previewHost": "bardsworn.com"
     },
     {
       "name": "JukeboxHero",
@@ -24,7 +28,9 @@
       "host": "jukeboxhero.live",
       "blurb": "Turns every live show into a two-way experience: audiences request songs and tip musicians in real time.",
       "terms": "",
-      "privacy": ""
+      "privacy": "",
+      "preview": "/previews/jukeboxhero.html",
+      "previewHost": "jukeboxhero.live"
     }
   ]
 }

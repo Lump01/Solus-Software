@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Solus Software Solutions LLC","email":"support@solussoftware.com","telephone":"(325) 268-1690","address":"3601 Hopewell Lane, Abilene, TX 79601, USA","url":"https://solussoftware.com"}</script>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div></div>
+<div class="bg" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div></div>
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="/"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs><path d="M16 2 28 9v14l-12 7L4 23V9z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M21 11.5c-1-1.3-2.7-2-4.6-2-2.8 0-4.6 1.4-4.6 3.4 0 4.6 9.6 2.3 9.6 6.6 0 2-1.9 3.4-4.8 3.4-2 0-3.8-.8-4.8-2.2" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/></svg><span>Solus<b>Software</b></span></a>
@@ -29,14 +29,15 @@
     <p class="eyebrow mono">// contact</p>
     <h1>Let's talk.</h1>
     <p class="lead">Software projects, product support or anything else.</p>
-    <div class="facts one">
+    <div class="facts one" data-stagger>
       <div><span class="mono muted small">Email</span><b><a href="mailto:support@solussoftware.com">support@solussoftware.com</a></b></div>
       <div><span class="mono muted small">Phone</span><b><a href="tel:3252681690">(325) 268-1690</a></b></div>
       <div><span class="mono muted small">Mail</span><b>3601 Hopewell Lane, Abilene, TX 79601, USA</b></div>
       <div><span class="mono muted small">Hours</span><b>Mon–Fri, 9–5 Central</b></div>
     </div>
   </div>
-  <form class="card form" id="contact" data-email="support@solussoftware.com">
+  <form class="card form" id="contact" data-reveal data-email="support@solussoftware.com" data-endpoint="https://api.solussoftware.com/contact" novalidate>
+    <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
     <label>Name<input name="name" required autocomplete="name"></label>
     <label>Email<input name="email" type="email" required autocomplete="email"></label>
     <label>Topic<select name="topic">
@@ -47,8 +48,9 @@
       <option>Something else</option>
     </select></label>
     <label>Message<textarea name="message" rows="5" required></textarea></label>
+    
     <button class="btn" type="submit">Send message</button>
-    <p class="small muted">Opens your email app with the message filled in.</p>
+    <p class="small muted form-status" id="form-status" role="status">We reply within two business days.</p>
   </form>
 </section>
 </main>
@@ -66,6 +68,7 @@
   </div>
   <div class="wrap foot-base small muted">© 2026 Solus Software Solutions LLC. All rights reserved.</div>
 </footer>
+<script src="/motion.js" defer></script>
 <script src="/site.js" defer></script>
 </body>
 </html>

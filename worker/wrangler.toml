@@ -1,0 +1,21 @@
+name = "solus-contact"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Serve at https://api.solussoftware.com (Cloudflare creates the DNS record on deploy).
+routes = [{ pattern = "api.solussoftware.com", custom_domain = true }]
+
+[vars]
+ALLOWED_ORIGINS = "https://solussoftware.com,https://www.solussoftware.com,https://jonathanlumpkin.com,https://www.jonathanlumpkin.com"
+TO_EMAIL = "support@solussoftware.com"
+FROM_EMAIL = "Solus Software website <website@solussoftware.com>"
+
+# 5 messages per minute per IP.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Secrets (set with `npx wrangler secret put NAME`, or by the GitHub workflow):
+#   RESEND_API_KEY, TURNSTILE_SECRET_KEY
