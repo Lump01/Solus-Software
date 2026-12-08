@@ -1,7 +1,8 @@
 name = "solus-contact"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
-workers_dev = true
+# Only the custom domain below; the account has no workers.dev subdomain.
+workers_dev = false
 
 # Serve at https://api.solussoftware.com (Cloudflare creates the DNS record on deploy).
 routes = [{ pattern = "api.solussoftware.com", custom_domain = true }]
