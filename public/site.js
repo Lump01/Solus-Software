@@ -69,7 +69,7 @@ form?.addEventListener('submit', async (e) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: d.get('name'), email: d.get('email'), topic: d.get('topic'), message: d.get('message'),
-        company: d.get('company'), site: 'solus', turnstileToken: d.get('cf-turnstile-response') || '',
+        site: 'solus', turnstileToken: d.get('cf-turnstile-response') || '',
       }),
     });
     const out = await res.json().catch(() => ({}));
