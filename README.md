@@ -26,7 +26,7 @@ Commit `public/`. Setting `domain` also writes `public/CNAME` for GitHub Pages.
 
 ## Contact form
 
-The form posts to a Cloudflare Worker (`worker/`) at `https://api.solussoftware.com/contact`. The Worker checks a Cloudflare Turnstile token, rate-limits (5 a minute per IP), drops honeypot bots and sends the message through Resend to support@solussoftware.com, with reply-to set to the visitor. If the endpoint can't be reached, the form opens the visitor's email app instead. The same Worker also accepts `site: "portfolio"` from jonathanlumpkin.com.
+The form posts to a Cloudflare Worker (`worker/`) at `https://api.solussoftware.com/contact`. The Worker checks a Cloudflare Turnstile token, rate-limits (5 a minute per IP) and sends the message through Resend to support@solussoftware.com, with reply-to set to the visitor. If the endpoint can't be reached, the form opens the visitor's email app instead. The same Worker also accepts `site: "portfolio"` from jonathanlumpkin.com.
 
 One-time setup:
 1. **Resend**: add the domain `solussoftware.com` and add the DNS records it shows in Cloudflare (DNS only). Create an API key with "Sending access".

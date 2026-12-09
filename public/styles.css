@@ -168,7 +168,6 @@ h3 { font-size: 19px; font-weight: 650; }
 .ico { transition: transform .4s cubic-bezier(.2,.8,.2,1.4); }
 .card:hover .ico { transform: translateY(-3px) scale(1.12) rotate(-4deg); }
 @media (prefers-reduced-motion: reduce) { .motion-ready [data-reveal], .motion-ready [data-stagger] > * { opacity: 1; transform: none; filter: none; } }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-status[data-kind="ok"] { color: var(--teal); }
 .form-status[data-kind="error"] { color: #fca5a5; }
 .btn:disabled { opacity: .7; cursor: default; transform: none; }

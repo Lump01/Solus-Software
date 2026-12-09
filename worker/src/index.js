@@ -1,7 +1,6 @@
 /**
  * Contact form endpoint for solussoftware.com (and Jonathan's portfolio).
- * POST /contact  JSON { name, email, topic, message, site, turnstileToken, company }
- *   company is a honeypot: real people leave it empty.
+ * POST /contact  JSON { name, email, topic, message, site, turnstileToken }
  * Secrets: RESEND_API_KEY, TURNSTILE_SECRET_KEY. Vars: ALLOWED_ORIGINS, TO_EMAIL, FROM_EMAIL.
  * Optional binding RATE_LIMITER (Workers rate limiting): 5 messages per minute per IP.
  */
@@ -43,8 +42,8 @@ export default {
     const field = (k) => (typeof body[k] === 'string' ? body[k].trim() : '');
     const data = Object.fromEntries(Object.keys(LIMITS).map((k) => [k, field(k)]));
 
-    // Honeypot: pretend it worked so bots learn nothing.
-    if (field('company')) return json(200, { ok: true });
+    // The old "company" honeypot is ignored: browser autofill filled it for real visitors, and their
+    // messages were dropped while the form showed success. Turnstile does the bot filtering.
 
     if (!data.name || !data.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return json(400, { error: 'Please fill in your name, a valid email and a message.' });
     for (const [k, max] of Object.entries(LIMITS)) if (data[k].length > max) return json(400, { error: `${k} is too long.` });
@@ -74,6 +73,8 @@ export default {
       console.error('Resend failed', res.status, await res.text().catch(() => ''));
       return json(502, { error: 'Could not send right now. Please email us instead.' });
     }
+    const sent = await res.json().catch(() => ({}));
+    console.log('Sent', sent.id, site, data.topic);
     return json(200, { ok: true });
   },
 };

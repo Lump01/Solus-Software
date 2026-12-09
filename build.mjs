@@ -200,7 +200,6 @@ pages['/contact/'] = page({
     </div>
   </div>
   <form class="card form" id="contact" data-reveal data-email="${c.email}" data-endpoint="${c.contactEndpoint || ''}" novalidate>
-    <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
     <label>Name<input name="name" required autocomplete="name"></label>
     <label>Email<input name="email" type="email" required autocomplete="email"></label>
     <label>Topic<select name="topic">
