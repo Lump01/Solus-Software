@@ -5,7 +5,7 @@
   "domain": "solussoftware.com",
   "email": "support@solussoftware.com",
   "contactEndpoint": "https://api.solussoftware.com/contact",
-  "turnstileSiteKey": "",
+  "turnstileSiteKey": "0x4AAAAAAGmjn31xp0Grygy3",
   "phone": "(325) 268-1690",
   "address": "3601 Hopewell Lane, Abilene, TX 79601, USA",
   "state": "Texas",
