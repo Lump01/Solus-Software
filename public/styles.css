@@ -34,7 +34,9 @@ h3 { font-size: 19px; font-weight: 650; }
 @keyframes float { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(60px, 40px) scale(1.08); } 100% { transform: translate(-40px, 70px) scale(.95); } }
 
 /* Header */
-.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); background: rgba(6, 8, 13, .6); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); }
+/* Blur lives on a pseudo-element so the mobile menu isn't inside a backdrop-filtered box (Safari stalls when opening it). */
+.top::before { content: ""; position: absolute; inset: 0; z-index: -1; backdrop-filter: blur(14px); background: rgba(6, 8, 13, .6); }
 .top-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: -.01em; }
 .brand b { font-weight: 600; color: var(--muted); margin-left: 4px; }
